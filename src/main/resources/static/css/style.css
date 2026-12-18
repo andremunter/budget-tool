@@ -14,6 +14,7 @@
     --text-size-primary: 0.75rem;
     --h1-size: 2.5rem;
     --h2-size: 1rem;
+    --font-size-label: 0.9rem;
 
     --font-primary: sans-serif;
     --font-line-height: 1.5;
@@ -106,4 +107,90 @@ footer {
 
 h1 {
     font-size: var(--h1-size);
+}
+
+#add-expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+label {
+    display: block;
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+input, select, button {
+    width: 100%;
+    min-height: 44px; /* thumb-friendly touch target */
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color-primary);
+    background-color: var(--bg-color-primary);
+    color: var(--font-color-primary);
+}
+
+button {
+    background-color: var(--bg-color-secondary);
+    color: var(--font-color-primary);
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+button:active {
+    opacity: 0.85;
+}
+
+progress {
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    border: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--bg-color-primary);
+}
+
+/* Chrome, Safari, Edge background track */
+progress::-webkit-progress-bar {
+    background-color: var(--bg-color-primary);
+    border-radius: 999px;
+}
+
+/* Default / Normal state (green) */
+progress::-webkit-progress-value {
+    background-color: var(--font-status-safe);
+    border-radius: 999px;
+    transition: background-color 0.25s ease, width 0.25s ease;
+}
+progress::-moz-progress-bar {
+    background-color: var(--font-status-safe);
+    border-radius: 999px;
+}
+
+/* Warning state */
+progress.warning::-webkit-progress-value {
+    background-color: var(--font-status-warn);
+}
+progress.warning::-moz-progress-bar {
+    background-color: var(--font-status-warn);
+}
+
+/* Danger state */
+progress.danger::-webkit-progress-value {
+    background-color: var(--font-status-unsafe);
+}
+progress.danger::-moz-progress-bar {
+    background-color: var(--font-status-unsafe);
+}
+
+@media (min-width: 768px) {
+    main {
+        max-width: 1100px;
+    }
 }
