@@ -1,0 +1,55 @@
+:root {
+    --bg-color-primary: #2d2d2d;
+    --bg-color-secondary: #9b731a;
+
+    --btn-color-primary: #eeeeee;
+    --btn-color-secondary: #eeeeee;
+    --btn-color-active: #eeeeee;
+
+    --border-color-primary: #5b5b5b;
+    --border-color-secondary: #eeeeee;
+    --border-color-active: #eeeeee;
+
+    --text-color-primary: #eeeeee;
+    --text-color-secondary: #eeeee;
+
+    --text-size-primary: 0.75rem;
+    --h1-size: 2.5rem;
+    --h2-size: 1rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: grid;
+    background-color: var(--bg-color-primary);
+    min-height: 100dvh;
+
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-color-secondary);
+    min-height: 10dvh;
+}
+
+main {
+
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-color-secondary);
+    min-height: 5dvh;
+}
+
+h1 {
+    font-size: var(--h1-size);
+}

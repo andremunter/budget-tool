@@ -2,9 +2,107 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheGucki - Personal Expense & Budget Tool</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+    <header>
+
+        <section>
+            <h1>Budget & Split</h1>
+            <small>February: 1,000.0kr</small>
+        </section>
+
+    </header>
+
+
+    <main>
+
+        <!-- SUMMARY DASHBOARD -->
+        <section>
+
+            <h2>Dashboard - Summary</h2>
+            <h3>Total spent: 599.0kr</h3>
+            <h3>Monthly budget:<input type="button" value="599.0kr"/></h3>
+            <h3>Remaining balance: 3.0kr</h3>
+            <progress value="0" max="100"></progress>
+
+        </section>
+
+        <!-- ADD EXPENSE -->
+        <section>
+
+            <label for="expense-title">Title:</label>
+            <input type="text" id="expense-title" required/>
+
+            <label for="expense-amount">Amount:</label>
+            <input type="number" step="0.01" id="expense-amount" required/>
+
+            <label for="expense-category">Category:</label>
+            <select id="expense-category" required>
+                <option value="">--choose category--</option>
+                <option value="food">Food</option>
+                <option value="housing">Housing</option>
+                <option value="transportation">Transportation</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="other">other</option>
+            </select>
+
+            <label for="expense-date">Date:</label>
+            <input type="date" id="expense-date" required/>
+
+            <button type="submit">Add Expense</button>
+            <div class="error-small" style="display: none;"></div>
+
+        </section>
+
+        <!-- FILTER AND SORT CONTROLS -->
+        <section>
+
+            <label for="expense-title-filter">Title:</label>
+            <input type="search" id="expense-title-filter" placeholder="Filter expense by title" />
+
+            <label for="expense-category-filter">Category:</label>
+            <select id="expense-category-filter">
+                <option value="">--choose category--</option>
+                <option value="food">Food</option>
+                <option value="housing">Housing</option>
+                <option value="transportation">Transportation</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="other">other</option>
+            </select>
+
+            <label for="expense-sort-by">Sort by:</label>
+            <select id="expense-sort-by">
+                <option value="">--choose sorting--</option>
+                <option value="expense-date-newest">Newest</option>
+                <option value="expense-date-oldest">Oldest</option>
+                <option value="expense-category">Category</option>
+                <option value="expense-amount-highest">Highest</option>
+                <option value="expense-amount-lowset">Lowest</option>
+            </select>
+
+        </section>
+
+
+        <!-- EXPENSE LIST | .js controlled -->
+        <section>
+
+            <ul id="expenses-list" class="expenses-list"></ul>
+
+        </section>
+
+
+    </main>
+
+
+    <footer>
+        <p>&copy; TheGucki 2026. All rights reserved.</p>
+    </footer>
+
+
 
 </body>
 </html>
