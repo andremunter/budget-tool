@@ -1,6 +1,7 @@
 :root {
     --bg-color-primary: #2d2d2d;
     --bg-color-secondary: #9b731a;
+    --bg-color-card: #383838;
 
     --btn-color-primary: #eeeeee;
     --btn-color-secondary: #eeeeee;
@@ -10,37 +11,90 @@
     --border-color-secondary: #eeeeee;
     --border-color-active: #eeeeee;
 
-    --text-color-primary: #eeeeee;
-    --text-color-secondary: #eeeee;
-
     --text-size-primary: 0.75rem;
     --h1-size: 2.5rem;
     --h2-size: 1rem;
+
+    --font-primary: sans-serif;
+    --font-line-height: 1.5;
+
+    --font-color-primary: #eeeeee;
+    --font-color-secondary: #eeeeee;
+
+    --font-status-safe: green;
+    --font-status-warn: yellow;
+    --font-status-unsafe: red;
 }
 
 * {
     margin: 0;
     padding: 0;
+
+    font-family: "Sans Serif Collection", sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 body {
+    line-height: var(--font-line-height);
+    -webkit-font-smoothing: antialiased;
+
     display: grid;
     background-color: var(--bg-color-primary);
     min-height: 100dvh;
 
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 1fr;
+
+    color: var(--font-color-primary);
+}
+
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+}
+
+input, button, textarea, select {
+    font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
 }
 
 header {
     display: flex;
+    justify-content: center;
     align-items: center;
     background-color: var(--bg-color-secondary);
     min-height: 10dvh;
 }
 
 main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+}
 
+main > section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: var(--bg-color-card);
+    border: 1px solid var(--border-color-primary);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
 footer {
