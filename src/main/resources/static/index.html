@@ -21,45 +21,57 @@
     <main>
 
         <!-- SUMMARY DASHBOARD -->
-        <section>
+        <section id="section-dashboard">
 
             <h2>Dashboard - Summary</h2>
-            <h3>Total spent: 599.0kr</h3>
-            <h3>Monthly budget:<input type="button" value="599.0kr"/></h3>
-            <h3>Remaining balance: 3.0kr</h3>
-            <progress value="0" max="100"></progress>
+            <h3>Total spent: <span id="dashboard-total-spent">599.00</span>kr</h3>
+
+            <h3>
+                <label for="dashboard-monthly-budget">Monthly Budget:</label>
+                <input type="number" step="0.01" min="0.00" id="dashboard-monthly-budget" value="599.00"/>kr
+            </h3>
+
+            <h3>
+                Remaining balance: <span id="dashboard-remaining-balance">3.00</span>kr
+            </h3>
+            <progress id="dashboard-progress-bar" value="0" max="100"></progress>
 
         </section>
 
         <!-- ADD EXPENSE -->
-        <section>
+        <section id="section-add-expense">
 
-            <label for="expense-title">Title:</label>
-            <input type="text" id="expense-title" required/>
+            <form id="add-expense-form">
+                <label for="expense-title">Title:</label>
+                <input type="text" id="expense-title" required/>
 
-            <label for="expense-amount">Amount:</label>
-            <input type="number" step="0.01" id="expense-amount" required/>
+                <label for="expense-amount">Amount:</label>
+                <input type="number" step="0.01" min="0.01" id="expense-amount" required/>
 
-            <label for="expense-category">Category:</label>
-            <select id="expense-category" required>
-                <option value="">--choose category--</option>
-                <option value="food">Food</option>
-                <option value="housing">Housing</option>
-                <option value="transportation">Transportation</option>
-                <option value="entertainment">Entertainment</option>
-                <option value="other">other</option>
-            </select>
+                <label for="expense-paid-by">Paid by:</label>
+                <input type="text" id="expense-paid-by" required/>
 
-            <label for="expense-date">Date:</label>
-            <input type="date" id="expense-date" required/>
+                <label for="expense-category">Category:</label>
+                <select id="expense-category" required>
+                    <option value="">--choose category--</option>
+                    <option value="food">Food</option>
+                    <option value="housing">Housing</option>
+                    <option value="transportation">Transportation</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="other">Other</option>
+                </select>
 
-            <button type="submit">Add Expense</button>
-            <div class="error-small" style="display: none;"></div>
+                <label for="expense-date">Date:</label>
+                <input type="date" id="expense-date" required/>
+
+                <button type="submit">Add Expense</button>
+            <div id="add-expense-error" class="error-small" style="display: none;"></div>
+            </form>
 
         </section>
 
         <!-- FILTER AND SORT CONTROLS -->
-        <section>
+        <section id="section-search-expenses">
 
             <label for="expense-title-filter">Title:</label>
             <input type="search" id="expense-title-filter" placeholder="Filter expense by title" />
@@ -71,7 +83,7 @@
                 <option value="housing">Housing</option>
                 <option value="transportation">Transportation</option>
                 <option value="entertainment">Entertainment</option>
-                <option value="other">other</option>
+                <option value="other">Other</option>
             </select>
 
             <label for="expense-sort-by">Sort by:</label>
@@ -81,16 +93,31 @@
                 <option value="expense-date-oldest">Oldest</option>
                 <option value="expense-category">Category</option>
                 <option value="expense-amount-highest">Highest</option>
-                <option value="expense-amount-lowset">Lowest</option>
+                <option value="expense-amount-lowest">Lowest</option>
             </select>
 
         </section>
 
 
         <!-- EXPENSE LIST | .js controlled -->
-        <section>
+        <section id="section-expenses-list">
 
-            <ul id="expenses-list" class="expenses-list"></ul>
+            <div id="expenses-list" class="expenses-list"></div>
+            <div id="expenses-list-empty" class="info-small">No expenses yet</div>
+
+        </section>
+
+
+        <!-- BILL SPLITTER -->
+        <section id="section-bill-splitter">
+
+            <!-- Total Group spent -->
+            <div>
+                <h3>Total Group Spent: <span id="bill-splitter-group-total">1,337.00</span></h3>kr
+            </div>
+
+            <!-- Lists each persons net balance, who owes vs who is owed money -->
+            <div id="split-results"></div>
 
         </section>
 
