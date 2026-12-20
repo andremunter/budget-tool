@@ -41,6 +41,8 @@
         <!-- ADD EXPENSE -->
         <section id="section-add-expense">
 
+            <h2>Add Expense</h2>
+
             <form id="add-expense-form">
                 <label for="expense-title">Title:</label>
                 <input type="text" id="expense-title" required/>
@@ -73,34 +75,54 @@
         <!-- FILTER AND SORT CONTROLS -->
         <section id="section-search-expenses">
 
-            <label for="expense-title-filter">Title:</label>
-            <input type="search" id="expense-title-filter" placeholder="Filter expense by title" />
+            <h2>Search Expenses</h2>
 
-            <label for="expense-category-filter">Category:</label>
-            <select id="expense-category-filter">
-                <option value="">--choose category--</option>
-                <option value="food">Food</option>
-                <option value="housing">Housing</option>
-                <option value="transportation">Transportation</option>
-                <option value="entertainment">Entertainment</option>
-                <option value="other">Other</option>
-            </select>
+            <form class="section-search-expenses-container">
 
-            <label for="expense-sort-by">Sort by:</label>
-            <select id="expense-sort-by">
-                <option value="">--choose sorting--</option>
-                <option value="expense-date-newest">Newest</option>
-                <option value="expense-date-oldest">Oldest</option>
-                <option value="expense-category">Category</option>
-                <option value="expense-amount-highest">Highest</option>
-                <option value="expense-amount-lowest">Lowest</option>
-            </select>
+                <div>
+
+                    <label for="expense-title-filter">Title:</label>
+                    <input type="search" id="expense-title-filter" placeholder="Filter expense by title"/>
+
+                </div>
+
+                <div>
+
+                    <label for="expense-category-filter">Category:</label>
+                    <select id="expense-category-filter">
+                        <option value="">--choose category--</option>
+                        <option value="food">Food</option>
+                        <option value="housing">Housing</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="expense-sort-by">Sort by:</label>
+                    <select id="expense-sort-by">
+                        <option value="">--choose sorting--</option>
+                        <option value="expense-date-newest">Newest</option>
+                        <option value="expense-date-oldest">Oldest</option>
+                        <option value="expense-category">Category</option>
+                        <option value="expense-amount-highest">Highest</option>
+                        <option value="expense-amount-lowest">Lowest</option>
+                    </select>
+
+                </div>
+
+            </form>
 
         </section>
 
 
         <!-- EXPENSE LIST | .js controlled -->
         <section id="section-expenses-list">
+
+            <h2>Expenses List</h2>
 
             <div id="expenses-list" class="expenses-list"></div>
             <div id="expenses-list-empty" class="info-small">No expenses yet</div>
@@ -110,6 +132,8 @@
 
         <!-- BILL SPLITTER -->
         <section id="section-bill-splitter">
+
+            <h2>Bill Splitter</h2>
 
             <!-- Total Group spent -->
             <div>
@@ -130,6 +154,6 @@
     </footer>
 
 
-
+    <script type="javascript" src="js/app.js"></script>
 </body>
 </html>
